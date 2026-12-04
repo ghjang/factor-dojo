@@ -31,14 +31,16 @@ AI 코딩 에이전트(Claude Code, Gemini, Codex 등)가 이 레포에서 작�
 
 - **한 번에 다 만들지 않는다.** 8절의 단계를 하나씩 진행하고, 단계마다 사용자가 직접 눌러 볼 수 있는 결과를 보여준 뒤 피드백을 받는다.
 - 단계 범위 밖의 기능을 미리 만들지 않는다. 다음 단계는 사용자가 OK한 뒤에 시작한다.
-- 단계를 시작할 때 범위를 짧게 다시 확인하고, 작업 브랜치에서 구현한다. 단계마다 PR 하나를 열고(본문에 확인 체크리스트, 그 단계 마일스톤 지정), 사용자 OK 후 merge한다. merge 후 태그 `stage-N`과 릴리스를 만든다 (PLAN.md 7-2).
+- 단계를 시작할 때 범위를 짧게 다시 확인하고, 그 단계의 일을 **이슈 몇 개로 쪼개 마일스톤에 등록한 뒤** 작업 브랜치에서 구현한다 (PLAN.md 7-2).
+- PR은 기본이 단계마다 하나다. 나눠야 리뷰·확인이 쉬운 덩어리(예: 엔진·유형 쪽과 화면 쪽)가 있으면 여러 개로 나눠도 된다. 어느 PR이든 merge 뒤 main이 정상 동작해야 하고, 본문에 `Closes #N`으로 이슈를 잇는다. 단계의 마지막 PR에 확인 체크리스트를 달고, 사용자 OK 후 merge한다. 그다음 태그 `stage-N`과 릴리스를 만든다.
+- 작은 수정(오타, 설정 한 줄 등)은 이슈 없이 PR만으로 해도 된다.
 - 단계를 마칠 때 확인 방법(화면 캡처, 실행 명령, 체크리스트)을 함께 제시한다.
 - 새 기능 아이디어는 "매일 인수분해 연습이 더 잘 되는가?"로 판단한다 (PLAN.md 7-1). 아니면 9단계 후보로 보낸다.
 - 결정이 바뀌면 PLAN.md를 함께 고친다.
 
 ## 기술 스택
 
-- SvelteKit + **Svelte 5 (runes)** + TypeScript
+- SvelteKit + **Svelte 5 (runes)** + TypeScript 6 (7은 svelte-check·SvelteKit이 지원하면 올린다: 이슈 #4)
 - `@sveltejs/adapter-static` → GitHub Actions → GitHub Pages (`https://ghjang.github.io/factor-dojo/`, `paths.base` = `/factor-dojo`)
 - KaTeX (수식 렌더링), Pretendard (한글 UI 글꼴). 둘 다 앱에 포함해서 배포 (CDN 사용 금지)
 - IndexedDB (저장소)
@@ -50,6 +52,7 @@ AI 코딩 에이전트(Claude Code, Gemini, Codex 등)가 이 레포에서 작�
 - `package-lock.json`을 커밋하고, CI와 새 환경 설치는 `npm ci`로 한다 (잠긴 버전 그대로 설치).
 - 레포 루트 `.npmrc`에 `ignore-scripts=true`를 둔다. 설치 스크립트(postinstall 등)는 npm 웜류 공격의 주요 통로다. 스크립트가 꼭 필요한 패키지가 생기면 이유를 적고 사용자와 상의한다.
 - 의존성을 올릴 때는 `npm audit`을 확인한다. 막 배포된(며칠 안 된) 버전은 급하지 않으면 바로 올리지 않는다.
+- Dependabot PR은 CI가 통과해도 바로 merge하지 않고 내용을 본다 (메이저 갱신은 `npm ls`로 버전이 하나만 깔리는지 확인). 미루기로 한 갱신은 `의존성` 라벨 이슈로 남기고 `.github/dependabot.yml`의 `ignore`에 이슈 번호를 적는다.
 
 ## 코드 구조
 
