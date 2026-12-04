@@ -23,7 +23,7 @@ AI 코딩 에이전트(Claude Code, Gemini, Codex 등)가 이 레포에서 작�
 | [docs/DEV_SETUP.md](docs/DEV_SETUP.md) | 개발 환경 (Node 버전·설치 방법, 설치 파일 검증 방법) |
 | [reference/legacy-poly/](reference/legacy-poly/) | 예전 문제 데이터 (주의 사항은 아래) |
 
-**현재 단계: 1단계(엔진 놀이터) 피드백 반영 중** (브랜치 `stage-1-engine-playground`, 마일스톤 `1단계 엔진 놀이터`). 사용자 OK 후 PR을 merge하고 2단계로 간다.
+**현재 단계: 1단계(엔진 놀이터) 완료** (태그 `stage-1`). 다음은 2단계(한 유형 끝까지): 사용자와 범위를 다시 확인한 뒤 브랜치를 만들어 시작한다.
 
 ## 작업 방식
 
