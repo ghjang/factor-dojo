@@ -1,0 +1,30 @@
+# 의존성 갱신 제안. 공급망 공격 대비로 새 버전은 7일 묵힌 뒤에 제안한다 (AGENTS.md 의존성 규칙).
+# 보안 업데이트(알려진 취약점)는 쿨다운과 상관없이 바로 온다.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    labels: ["의존성"]
+    commit-message:
+      prefix: "chore"
+    groups:
+      # 마이너·패치는 한 PR로 모은다. 메이저는 따로.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+    cooldown:
+      default-days: 7
+    labels: ["의존성"]
+    commit-message:
+      prefix: "chore"

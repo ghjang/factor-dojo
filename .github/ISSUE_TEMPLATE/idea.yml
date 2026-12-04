@@ -1,0 +1,32 @@
+name: 💡 아이디어
+description: 새 기능, 바꾸고 싶은 점, 새 문제 유형
+title: "[아이디어] "
+labels: ["아이디어"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        범위 관리 질문 (PLAN.md 7-1): **"이게 있으면 매일 인수분해 연습이 더 잘 되는가?"**
+        아니면 `후보` 라벨을 달고 9단계 후보로 보낸다.
+  - type: textarea
+    id: idea
+    attributes:
+      label: 아이디어
+      description: 무엇을, 어떤 상황에서 쓰고 싶은지
+    validations:
+      required: true
+  - type: dropdown
+    id: daily
+    attributes:
+      label: 매일 연습이 더 잘 되나?
+      options:
+        - 그렇다 (연습에 직접 도움)
+        - 있으면 좋지만 연습과는 거리가 있다 (후보)
+        - 잘 모르겠다
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 참고
+      description: 관련 화면, 예시 문제, 비슷한 앱 등
