@@ -44,7 +44,7 @@
 	/>
 	<div class="preview" aria-live="polite">
 		{#if result === null}
-			<span class="hint">입력하면 여기에 수식 모양이 보여요</span>
+			<span class="hint">입력하면 여기에 수식 모양이 보여</span>
 		{:else if result.ok}
 			<MathView latex={astToLatex(result.ast)} />
 		{:else}
