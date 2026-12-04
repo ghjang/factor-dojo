@@ -23,7 +23,7 @@ AI 코딩 에이전트(Claude Code, Gemini, Codex 등)가 이 레포에서 작�
 | [docs/DEV_SETUP.md](docs/DEV_SETUP.md) | 개발 PC 환경 메모 (Node 버전·설치 방법, 설치 파일 검증 방법) |
 | [reference/legacy-poly/](reference/legacy-poly/) | 예전 문제 데이터 (주의 사항은 아래) |
 
-**현재 단계: 0단계(기획) 완료, 1단계(엔진 놀이터) 착수 대기.** 사용자가 시작하라고 할 때까지 앱 코드를 스캐폴딩하지 않는다.
+**현재 단계: 1단계(엔진 놀이터) 구현 완료, 사용자 확인 대기** (브랜치 `stage-1-engine-playground`). 사용자 OK 후 `main`에 합치고 2단계로 간다.
 
 ## 작업 방식
 
@@ -110,7 +110,18 @@ apps/web/           SvelteKit 앱.
 
 ## 명령어
 
-> 1단계 스캐폴딩 후에 채운다. (예상: `npm run dev`, `npm run build`, `npm run check`, `npm test`)
+레포 루트에서 실행한다.
+
+| 명령 | 하는 일 |
+|---|---|
+| `npm ci` | 잠긴 버전 그대로 설치 (설치 스크립트는 `.npmrc`로 꺼져 있음) |
+| `npm run dev` | 개발 서버. `http://localhost:5173/factor-dojo/` |
+| `npm test` | 모든 패키지의 단위 테스트 (Vitest + fast-check) |
+| `npm run check` | 타입 검사 (engine: `tsc`, web: `svelte-check`) |
+| `npm run build` | 정적 사이트 빌드 → `apps/web/build` |
+| `npm run preview` | 빌드 결과를 로컬에서 보기 |
+
+패키지 하나만: `npm test -w packages/engine`. CI(`.github/workflows/ci-pages.yml`)는 모든 push에서 test·check·build를 돌리고, `main`에 push하면 GitHub Pages에 배포한다. 워크플로의 액션은 커밋 SHA로 고정한다.
 
 ## 작업 관례
 
