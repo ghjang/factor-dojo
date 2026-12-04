@@ -20,7 +20,7 @@ AI 코딩 에이전트(Claude Code, Gemini, Codex 등)가 이 레포에서 작�
 |---|---|
 | [docs/PLAN.md](docs/PLAN.md) | 기획 전체: 수련 흐름, 학습 모델, 데이터, 화면, 기술 구성, 작업 방식, 단계별 계획 |
 | [docs/INPUT_SYNTAX.md](docs/INPUT_SYNTAX.md) | 답 입력 문법 명세. 파서 구현·테스트와 앱 도움말의 기준 |
-| [docs/DEV_SETUP.md](docs/DEV_SETUP.md) | 개발 PC 환경 메모 (Node 버전·설치 방법, 설치 파일 검증 방법) |
+| [docs/DEV_SETUP.md](docs/DEV_SETUP.md) | 개발 환경 (Node 버전·설치 방법, 설치 파일 검증 방법) |
 | [reference/legacy-poly/](reference/legacy-poly/) | 예전 문제 데이터 (주의 사항은 아래) |
 
 **현재 단계: 1단계(엔진 놀이터) 피드백 반영 중** (브랜치 `stage-1-engine-playground`, 마일스톤 `1단계 엔진 놀이터`). 사용자 OK 후 PR을 merge하고 2단계로 간다.
@@ -132,4 +132,5 @@ apps/web/           SvelteKit 앱.
 - 커밋 메시지 형식: `<type>: <요약>` (예: `feat: 합차공식 생성기 추가`, `fix: 부호 실수 판정 오류 수정`, `docs: 기획안 갱신`).
 - 기본 브랜치는 `main`. **`main`은 룰셋으로 보호되어 PR로만 바뀐다** (CI `build` 통과 필수, 강제 push·삭제 금지, 예외 없음). merge하면 GitHub Pages 배포가 돈다. 에이전트도 main에 직접 push하지 않는다.
 - GitHub: 이슈는 템플릿(🐞 버그·채점 오류 / 💡 아이디어)으로, 라벨은 `버그` `채점` `아이디어` `후보` `문서` `의존성`. 공개 레포이므로 개인 학습 기록은 올리지 않는다 (PLAN.md 7-2).
+- **공개 레포다.** 개인 PC 정보(OS·경로·호스트 이름·설정 상태), 개인 신상, 학습 기록은 커밋하지 않는다. 개인 메모는 `*.local.md`(`.gitignore`)에 둔다.
 - 수학 표기 예시를 문서에 쓸 때는 앱 입력 문법(`x^2`, 곱셈 기호 생략)이나 유니코드(`x²`)를 쓴다.
