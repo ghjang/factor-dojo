@@ -10,3 +10,9 @@ Thumbs.db
 .env.*
 !.env.example
 __pycache__/
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 개인용 메모 (공개 레포에 올리지 않음)
+*.local.md

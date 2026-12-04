@@ -1,0 +1,52 @@
+name: 🐞 버그·채점 오류
+description: 채점이 이상하거나, 화면·입력이 제대로 동작하지 않을 때
+title: "[버그] "
+labels: ["버그"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        공개 레포라서 누구나 볼 수 있어. 개인 학습 기록(내보내기 파일 등)은 붙이지 말자.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 어떤 문제?
+      options:
+        - 채점 판정이 이상함
+        - 입력·문법 (파싱 오류, 미리보기)
+        - 문제 생성 (이상한 문제, 너무 쉬움/어려움)
+        - 화면·동작
+        - 기타
+    validations:
+      required: true
+  - type: input
+    id: problem
+    attributes:
+      label: 문제
+      description: 화면에 나온 문제식 (앱 입력 문법이나 그대로 복사). 해당 없으면 비워 둬.
+      placeholder: "2x^2 - 18"
+  - type: input
+    id: answer
+    attributes:
+      label: 내가 입력한 것
+      placeholder: "2(3-x)(x+3)"
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제로 나온 결과
+      description: 판정, 메시지, 오류 등. 스크린샷을 붙여도 좋아.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 결과
+      description: 어떻게 나와야 맞다고 생각해?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 어디서
+      description: 화면 이름과 기기·브라우저
+      placeholder: "실험실 > 채점 놀이터, 윈도 노트북 Edge"

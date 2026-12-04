@@ -1,0 +1,20 @@
+{
+  "name": "@factor-dojo/engine",
+  "version": "0.0.1",
+  "private": true,
+  "description": "정수 계수 다변수 다항식, 입력 파서, 포맷, 채점. 런타임 의존성 0.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

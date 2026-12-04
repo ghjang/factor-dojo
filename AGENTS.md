@@ -20,10 +20,10 @@ AI 코딩 에이전트(Claude Code, Gemini, Codex 등)가 이 레포에서 작�
 |---|---|
 | [docs/PLAN.md](docs/PLAN.md) | 기획 전체: 수련 흐름, 학습 모델, 데이터, 화면, 기술 구성, 작업 방식, 단계별 계획 |
 | [docs/INPUT_SYNTAX.md](docs/INPUT_SYNTAX.md) | 답 입력 문법 명세. 파서 구현·테스트와 앱 도움말의 기준 |
-| [docs/DEV_SETUP.md](docs/DEV_SETUP.md) | 개발 PC 환경 메모 (Node 버전·설치 방법, 설치 파일 검증 방법) |
+| [docs/DEV_SETUP.md](docs/DEV_SETUP.md) | 개발 환경 (Node 버전·설치 방법, 설치 파일 검증 방법) |
 | [reference/legacy-poly/](reference/legacy-poly/) | 예전 문제 데이터 (주의 사항은 아래) |
 
-**현재 단계: 0단계(기획) 완료, 1단계(엔진 놀이터) 착수 대기.** 사용자가 시작하라고 할 때까지 앱 코드를 스캐폴딩하지 않는다.
+**현재 단계: 1단계(엔진 놀이터) 피드백 반영 중** (브랜치 `stage-1-engine-playground`, 마일스톤 `1단계 엔진 놀이터`). 사용자 OK 후 PR을 merge하고 2단계로 간다.
 
 ## 작업 방식
 
@@ -31,7 +31,7 @@ AI 코딩 에이전트(Claude Code, Gemini, Codex 등)가 이 레포에서 작�
 
 - **한 번에 다 만들지 않는다.** 8절의 단계를 하나씩 진행하고, 단계마다 사용자가 직접 눌러 볼 수 있는 결과를 보여준 뒤 피드백을 받는다.
 - 단계 범위 밖의 기능을 미리 만들지 않는다. 다음 단계는 사용자가 OK한 뒤에 시작한다.
-- 단계를 시작할 때 범위를 짧게 다시 확인하고, 작업 브랜치에서 구현한다. 사용자 OK 후 `main`에 합친다.
+- 단계를 시작할 때 범위를 짧게 다시 확인하고, 작업 브랜치에서 구현한다. 단계마다 PR 하나를 열고(본문에 확인 체크리스트, 그 단계 마일스톤 지정), 사용자 OK 후 merge한다. merge 후 태그 `stage-N`과 릴리스를 만든다 (PLAN.md 7-2).
 - 단계를 마칠 때 확인 방법(화면 캡처, 실행 명령, 체크리스트)을 함께 제시한다.
 - 새 기능 아이디어는 "매일 인수분해 연습이 더 잘 되는가?"로 판단한다 (PLAN.md 7-1). 아니면 9단계 후보로 보낸다.
 - 결정이 바뀌면 PLAN.md를 함께 고친다.
@@ -64,7 +64,8 @@ apps/web/           SvelteKit 앱.
   src/lib/trainer/  세트 구성, 성적·숙련도, 복습 간격, 오답 처리. Svelte 비의존 순수 TS.
   src/lib/storage/  IndexedDB 저장소, 마이그레이션, 내보내기/가져오기.
   src/lib/ui/       공용 Svelte 컴포넌트.
-  src/routes/       화면.
+  src/lib/lab/      실험실(/lab) 도구 목록. 도구 하나 = src/routes/lab/<이름>/ 페이지 하나 + 목록 한 줄.
+  src/routes/       화면. 실험실은 src/routes/lab/ (PLAN.md 5-4).
 ```
 
 ### 설계 규칙
@@ -90,6 +91,8 @@ apps/web/           SvelteKit 앱.
 
 - 테마는 CSS 변수 묶음으로 정의한다 (종이·밤·칠판).
 - 판정 표시는 색만 쓰지 말고 아이콘+글자를 함께 쓴다.
+- UI 문구 말투는 **짧은 반말** (예: "맞긴 한데 더 쪼갤 수 있어", "전개하면 부호가 반대야"). 버튼·라벨은 명사형. 문서·주석·커밋 메시지는 지금처럼 평서문.
+- 확인용 도구는 앱 화면이 아니라 실험실(`/lab`)에 넣는다. 한 번 보고 끝날 임시 화면은 만들지 않고, 확인한 사례는 테스트로 남긴다 (PLAN.md 5-4).
 
 ## 테스트 규칙
 
@@ -110,11 +113,24 @@ apps/web/           SvelteKit 앱.
 
 ## 명령어
 
-> 1단계 스캐폴딩 후에 채운다. (예상: `npm run dev`, `npm run build`, `npm run check`, `npm test`)
+레포 루트에서 실행한다.
+
+| 명령 | 하는 일 |
+|---|---|
+| `npm ci` | 잠긴 버전 그대로 설치 (설치 스크립트는 `.npmrc`로 꺼져 있음) |
+| `npm run dev` | 개발 서버. `http://localhost:5173/factor-dojo/` |
+| `npm test` | 모든 패키지의 단위 테스트 (Vitest + fast-check) |
+| `npm run check` | 타입 검사 (engine: `tsc`, web: `svelte-check`) |
+| `npm run build` | 정적 사이트 빌드 → `apps/web/build` |
+| `npm run preview` | 빌드 결과를 로컬에서 보기 |
+
+패키지 하나만: `npm test -w packages/engine`. CI(`.github/workflows/ci-pages.yml`)는 PR과 `main` push에서 test·check·build(잡 이름 `build`)를 돌리고, `main`에 push하면 GitHub Pages에 배포한다. 워크플로의 액션은 커밋 SHA로 고정한다.
 
 ## 작업 관례
 
 - 문서, 주석, UI 문구, 커밋 메시지는 **한국어**로 쓴다. 코드 식별자는 영어.
 - 커밋 메시지 형식: `<type>: <요약>` (예: `feat: 합차공식 생성기 추가`, `fix: 부호 실수 판정 오류 수정`, `docs: 기획안 갱신`).
-- 기본 브랜치는 `main`. `main`에 push하면 GitHub Pages 배포가 돈다 (워크플로 추가 후).
+- 기본 브랜치는 `main`. **`main`은 룰셋으로 보호되어 PR로만 바뀐다** (CI `build` 통과 필수, 강제 push·삭제 금지, 예외 없음). merge하면 GitHub Pages 배포가 돈다. 에이전트도 main에 직접 push하지 않는다.
+- GitHub: 이슈는 템플릿(🐞 버그·채점 오류 / 💡 아이디어)으로, 라벨은 `버그` `채점` `아이디어` `후보` `문서` `의존성`. 공개 레포이므로 개인 학습 기록은 올리지 않는다 (PLAN.md 7-2).
+- **공개 레포다.** 개인 PC 정보(OS·경로·호스트 이름·설정 상태), 개인 신상, 학습 기록은 커밋하지 않는다. 개인 메모는 `*.local.md`(`.gitignore`)에 둔다.
 - 수학 표기 예시를 문서에 쓸 때는 앱 입력 문법(`x^2`, 곱셈 기호 생략)이나 유니코드(`x²`)를 쓴다.
