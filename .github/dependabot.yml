@@ -13,6 +13,10 @@ updates:
     labels: ["의존성"]
     commit-message:
       prefix: "chore"
+    ignore:
+      # TypeScript 7은 svelte-check·SvelteKit이 지원할 때까지 보류 (이슈 #4). 지원되면 이 규칙을 지운다.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       # 마이너·패치는 한 PR로 모은다. 메이저는 따로.
       minor-and-patch:
