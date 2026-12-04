@@ -124,12 +124,12 @@ apps/web/           SvelteKit 앱.
 | `npm run build` | 정적 사이트 빌드 → `apps/web/build` |
 | `npm run preview` | 빌드 결과를 로컬에서 보기 |
 
-패키지 하나만: `npm test -w packages/engine`. CI(`.github/workflows/ci-pages.yml`)는 모든 push에서 test·check·build를 돌리고, `main`에 push하면 GitHub Pages에 배포한다. 워크플로의 액션은 커밋 SHA로 고정한다.
+패키지 하나만: `npm test -w packages/engine`. CI(`.github/workflows/ci-pages.yml`)는 PR과 `main` push에서 test·check·build(잡 이름 `build`)를 돌리고, `main`에 push하면 GitHub Pages에 배포한다. 워크플로의 액션은 커밋 SHA로 고정한다.
 
 ## 작업 관례
 
 - 문서, 주석, UI 문구, 커밋 메시지는 **한국어**로 쓴다. 코드 식별자는 영어.
 - 커밋 메시지 형식: `<type>: <요약>` (예: `feat: 합차공식 생성기 추가`, `fix: 부호 실수 판정 오류 수정`, `docs: 기획안 갱신`).
-- 기본 브랜치는 `main`. `main`에 push(= PR merge)하면 GitHub Pages 배포가 돈다.
+- 기본 브랜치는 `main`. **`main`은 룰셋으로 보호되어 PR로만 바뀐다** (CI `build` 통과 필수, 강제 push·삭제 금지, 예외 없음). merge하면 GitHub Pages 배포가 돈다. 에이전트도 main에 직접 push하지 않는다.
 - GitHub: 이슈는 템플릿(🐞 버그·채점 오류 / 💡 아이디어)으로, 라벨은 `버그` `채점` `아이디어` `후보` `문서` `의존성`. 공개 레포이므로 개인 학습 기록은 올리지 않는다 (PLAN.md 7-2).
 - 수학 표기 예시를 문서에 쓸 때는 앱 입력 문법(`x^2`, 곱셈 기호 생략)이나 유니코드(`x²`)를 쓴다.
