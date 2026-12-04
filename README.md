@@ -6,7 +6,8 @@
 - 10문제 세트로 매일 조금씩 (며칠에 걸쳐 풀어도 OK). 유형별 숙련도, 오답 노트(같은 문제 재도전 + 쌍둥이 문제), 전체 기록
 - 서버 없는 정적 웹앱 (GitHub Pages)
 
-현재 기획을 마치고 구현을 준비하는 단계입니다.
+단계별로 만들고 있다. 진행 상황은 [기획안 8절](docs/PLAN.md#8-단계별-계획)과 [릴리스](https://github.com/ghjang/factor-dojo/releases)에 있다.
 
+- 지금 열어 볼 수 있는 것: [실험실 · 채점 놀이터](https://ghjang.github.io/factor-dojo/lab/grading) (1단계)
 - 기획안: [docs/PLAN.md](docs/PLAN.md)
 - 답 입력 문법: [docs/INPUT_SYNTAX.md](docs/INPUT_SYNTAX.md)
