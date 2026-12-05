@@ -1,0 +1,54 @@
+/*
+  테마 = CSS 변수 묶음 하나 (PLAN.md 5-3). 테마 추가 = 아래에 묶음 하나 추가.
+  2단계: 종이 테마만. 밤·칠판과 테마 설정은 3단계.
+  순백(#FFF)·순흑(#000)은 피한다 (5-2).
+*/
+
+:root,
+[data-theme='paper'] {
+	color-scheme: light;
+	--bg: #faf8f3;
+	--fg: #2b2b2b;
+	--muted: #6b6760;
+	--line: #ddd6c8;
+	--card: #fffdf8;
+	--input-bg: #fffefb;
+	--accent: #2f6f8f;
+	--accent-fg: #fbfaf6;
+	--accent-soft: #e3edf2;
+	--ok: #2e7d32;
+	--partial: #9a6f00;
+	--sign: #c25e00;
+	--wrong: #b3261e;
+	--diff-bg: #ffe2dc;
+	--hit-bg: #e6f0e1;
+	/* 옅은 모눈 (연습장 느낌) */
+	--grid: rgba(47, 111, 143, 0.06);
+}
+
+:root {
+	--font-ui:
+		'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+		'Malgun Gothic', sans-serif;
+	--font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+	/* 본문 글자 크기. 설정에서 조절하는 건 3단계 이후 */
+	--text: 1.0625rem;
+	/* 수식은 본문의 1.5~2배 (5-2) */
+	--math-problem: 2rem;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font-ui);
+	font-size: var(--text);
+	line-height: 1.55;
+	-webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+select {
+	font: inherit;
+}

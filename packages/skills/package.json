@@ -1,0 +1,23 @@
+{
+  "name": "@factor-dojo/skills",
+  "version": "0.0.1",
+  "private": true,
+  "description": "유형별 문제 생성기·힌트·풀이·소개 카드. engine에만 의존.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@factor-dojo/engine": "*"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
+  }
+}

@@ -10,6 +10,13 @@ export const LAB_TOOLS = [
 		summary: '정답 식과 내 답을 직접 쳐서 판정·메시지·검산 표시를 확인해. 전개 채점도.',
 		addedIn: '1단계',
 	},
+	{
+		path: '/lab/generator',
+		icon: '🎲',
+		name: '생성기 미리보기',
+		summary: '유형·난이도·시드를 고르면 문제, 정답, 세부 패턴, 힌트, 단계별 풀이를 바로 보여줘. 새 유형을 만들 때 확인용.',
+		addedIn: '2단계',
+	},
 ] as const;
 
 export type LabTool = (typeof LAB_TOOLS)[number];
