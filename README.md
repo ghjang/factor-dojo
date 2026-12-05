@@ -8,6 +8,6 @@
 
 단계별로 만들고 있다. 진행 상황은 [기획안 8절](docs/PLAN.md#8-단계별-계획)과 [릴리스](https://github.com/ghjang/factor-dojo/releases)에 있다.
 
-- 지금 열어 볼 수 있는 것: [실험실 · 채점 놀이터](https://ghjang.github.io/factor-dojo/lab/grading) (1단계)
+- 지금 열어 볼 수 있는 것: [수련 화면](https://ghjang.github.io/factor-dojo/practice/) (2단계, M05 한 유형), [실험실](https://ghjang.github.io/factor-dojo/lab/) (채점 놀이터 · 생성기 미리보기)
 - 기획안: [docs/PLAN.md](docs/PLAN.md)
 - 답 입력 문법: [docs/INPUT_SYNTAX.md](docs/INPUT_SYNTAX.md)

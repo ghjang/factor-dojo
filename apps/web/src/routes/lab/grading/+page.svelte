@@ -9,21 +9,18 @@
 		toPoly,
 		astToLatex,
 		polyToLatex,
-		monomialToLatex,
-		termParts,
 		factorizationOf,
 		gradeFactorization,
 		gradeExpansion,
-		compareExpansion,
 		type Ast,
 		type Poly,
 		type FactorGrade,
 		type ExpandGrade,
-		type ExpansionRow,
 	} from '@factor-dojo/engine';
 	import AnswerInput from '#lib/ui/AnswerInput.svelte';
 	import MathView from '#lib/ui/MathView.svelte';
-	import { VERDICT_LABEL, TERM_STATUS_TEXT } from '#lib/messages.ts';
+	import FactorFeedback from '#lib/ui/FactorFeedback.svelte';
+	import ExpandFeedback from '#lib/ui/ExpandFeedback.svelte';
 
 	type Mode = 'factor' | 'expand';
 	let mode = $state<Mode>('factor');
@@ -64,20 +61,6 @@
 		expandResult = gradeExpansion(toPoly(expandProblemAst), expandAnswerAst);
 	}
 
-	/** 검산 표시: 한쪽 식을 항별로 쓰되, 다른 항은 강조 */
-	function rowsLatex(rows: ExpansionRow[], side: 'problem' | 'answer'): string {
-		const parts: string[] = [];
-		for (const r of rows) {
-			const coef = side === 'problem' ? r.problemCoef : r.answerCoef;
-			if (coef === 0n) continue;
-			const { negative, body } = termParts(coef, r.mono, true);
-			const shown = r.same ? body : `\\htmlClass{diff}{${body}}`;
-			if (parts.length === 0) parts.push(negative ? `-${shown}` : shown);
-			else parts.push(negative ? ` - ${shown}` : ` + ${shown}`);
-		}
-		return parts.length === 0 ? '0' : parts.join('');
-	}
-
 	// --- 미리 넣어 보는 예시 (PLAN.md 2-2 판정표 + 예전 데이터 정오표) ---
 	const factorPresets: { expected: string; answer: string; note: string }[] = [
 		{ expected: '2(x-3)(x+3)', answer: '2(x-3)(x+3)', note: '정답' },
@@ -115,12 +98,6 @@
 		submitExpand();
 	}
 
-	const factorLabel = $derived(factorResult ? VERDICT_LABEL[factorResult.verdict] : null);
-	const expandLabel = $derived(
-		expandResult
-			? VERDICT_LABEL[expandResult.verdict === 'partial' ? 'notSimplified' : expandResult.verdict]
-			: null,
-	);
 </script>
 
 <svelte:head>
@@ -167,58 +144,8 @@
 				<span class="muted">Enter 로도 채점돼</span>
 			</div>
 
-			{#if factorResult && factorLabel}
-				<div class="result {factorResult.verdict}" role="status">
-					<p class="verdict"><span aria-hidden="true">{factorLabel.icon}</span> {factorLabel.text}</p>
-
-					{#if factorResult.verdict === 'correct'}
-						<p>정답!</p>
-						{#each factorResult.notes as note, i (i)}
-							<p class="note">
-								참고: <MathView latex={astToLatex(note.factor)} /> 안을 정리하면 더 깔끔해.
-							</p>
-						{/each}
-					{:else if factorResult.verdict === 'partial'}
-						{#each factorResult.issues as issue, i (i)}
-							{#if issue.kind === 'notProduct'}
-								<p>값은 같은데 아직 곱의 꼴이 아니야. 더 인수분해해 봐.</p>
-							{:else if issue.kind === 'reducible'}
-								<p>맞긴 한데 더 쪼갤 수 있어: <MathView latex={astToLatex(issue.factor)} /></p>
-							{:else if issue.kind === 'constantNotPulled'}
-								<p>
-									맞긴 한데 공통인 수를 앞으로 더 묶을 수 있어:
-									<MathView latex={astToLatex(issue.factor)} />
-								</p>
-							{:else if issue.kind === 'unknownFactor'}
-								<p class="warn">
-									⚠️ 정답 칸에 없는 인수야: <MathView latex={astToLatex(issue.factor)} /> — 정답 칸의 식이 덜
-									묶였을 수도 있어.
-								</p>
-							{/if}
-						{/each}
-					{:else}
-						<p>
-							{factorResult.verdict === 'signFlip'
-								? '전개하면 문제와 부호가 반대야.'
-								: '전개하면 문제와 달라.'}
-						</p>
-					{/if}
-
-					{#if (factorResult.verdict === 'signFlip' || factorResult.verdict === 'wrong') && factorProblem}
-						{@const rows = compareExpansion(factorProblem, factorResult.expansion)}
-						<div class="check">
-							<p class="check-title">전개해서 확인 (다른 항은 표시됨)</p>
-							<div class="check-row">
-								<span class="tag">문제</span>
-								<MathView latex={rowsLatex(rows, 'problem')} />
-							</div>
-							<div class="check-row">
-								<span class="tag">내 답 전개</span>
-								<MathView latex={rowsLatex(rows, 'answer')} />
-							</div>
-						</div>
-					{/if}
-				</div>
+			{#if factorResult && factorProblem}
+				<FactorFeedback grade={factorResult} problem={factorProblem} />
 			{/if}
 		</section>
 
@@ -267,30 +194,8 @@
 				<span class="muted">Enter 로도 채점돼</span>
 			</div>
 
-			{#if expandResult && expandLabel}
-				<div class="result {expandResult.verdict === 'partial' ? 'partial' : expandResult.verdict}" role="status">
-					<p class="verdict"><span aria-hidden="true">{expandLabel.icon}</span> {expandLabel.text}</p>
-					{#if expandResult.verdict === 'correct'}
-						<p>정답!</p>
-					{:else if expandResult.verdict === 'partial'}
-						<p>같긴 한데 동류항을 더 정리할 수 있어.</p>
-					{:else}
-						<p>항별로 보면 (정답 계수는 아직 비밀):</p>
-						<ul class="terms">
-							{#each expandResult.terms as t, i (i)}
-								<li class={t.status}>
-									{#if t.mono.length === 0}
-										상수항
-									{:else}
-										<MathView latex={monomialToLatex(t.mono)} /> 항
-									{/if}
-									: {t.status === 'match' ? '✔' : '✘'}
-									{TERM_STATUS_TEXT[t.status]}
-								</li>
-							{/each}
-						</ul>
-					{/if}
-				</div>
+			{#if expandResult}
+				<ExpandFeedback grade={expandResult} />
 			{/if}
 		</section>
 
@@ -396,61 +301,6 @@
 		opacity: 0.45;
 		cursor: default;
 	}
-	.result {
-		border-left: 4px solid var(--line);
-		padding: 0.3rem 0 0.3rem 0.9rem;
-	}
-	.result p {
-		margin: 0.3rem 0;
-	}
-	.result.correct {
-		border-color: var(--ok);
-	}
-	.result.partial {
-		border-color: var(--partial);
-	}
-	.result.signFlip {
-		border-color: var(--sign);
-	}
-	.result.wrong {
-		border-color: var(--wrong);
-	}
-	.verdict {
-		font-weight: bold;
-		font-size: 1.1rem;
-	}
-	.note {
-		color: var(--muted);
-	}
-	.check {
-		margin-top: 0.6rem;
-		padding: 0.6rem 0.8rem;
-		background: var(--bg);
-		border-radius: 6px;
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-	}
-	.check-title {
-		font-size: 0.85rem;
-		color: var(--muted);
-	}
-	.check-row {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		flex-wrap: wrap;
-	}
-	.terms {
-		margin: 0.2rem 0;
-		padding-left: 1.2rem;
-	}
-	.terms li.match {
-		color: var(--ok);
-	}
-	.terms li:not(.match) {
-		color: var(--wrong);
-	}
 	.presets ul {
 		list-style: none;
 		margin: 0;
@@ -477,6 +327,6 @@
 		font-size: 0.95rem;
 	}
 	code {
-		font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+		font-family: var(--font-mono);
 	}
 </style>
